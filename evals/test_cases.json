@@ -1,0 +1,155 @@
+[
+  {
+    "id": "email_01",
+    "expected_language": "en",
+    "expected_intent": "delivery",
+    "expected_urgency": "high",
+    "expected_entities": {"order_id": "MW-2024-78432", "product": "stroller"},
+    "expected_needs_human_review": false,
+    "notes": "Clear order delay with time pressure (birthday tomorrow)"
+  },
+  {
+    "id": "email_02",
+    "expected_language": "ar",
+    "expected_intent": "return_refund",
+    "expected_urgency": "medium",
+    "expected_entities": {"order_id": "MW-2024-65210", "product": "car seat"},
+    "expected_needs_human_review": false,
+    "notes": "Standard return request within policy window, unused item"
+  },
+  {
+    "id": "email_03",
+    "expected_language": "en",
+    "expected_intent": "product_inquiry",
+    "expected_urgency": "low",
+    "expected_entities": {"product": "diapers"},
+    "expected_needs_human_review": false,
+    "notes": "Product size question, no order issue"
+  },
+  {
+    "id": "email_04",
+    "expected_language": "ar",
+    "expected_intent": "complaint",
+    "expected_urgency": "high",
+    "expected_entities": {"order_id": "MW-2024-91003", "product": "stroller"},
+    "expected_needs_human_review": false,
+    "notes": "Wrong item received — both refund and exchange requested"
+  },
+  {
+    "id": "email_05",
+    "expected_language": "en",
+    "expected_intent": "delivery",
+    "expected_urgency": "medium",
+    "expected_entities": {"order_id": "MW-2024-44821"},
+    "expected_needs_human_review": false,
+    "notes": "Delivery tracking not updating, paid for express"
+  },
+  {
+    "id": "email_06",
+    "expected_language": "mixed",
+    "expected_intent": "complaint",
+    "expected_urgency": "high",
+    "expected_entities": {"order_id": "MW-2024-33190", "product": "high chair"},
+    "expected_needs_human_review": false,
+    "notes": "Damaged item on arrival, mixed EN/AR"
+  },
+  {
+    "id": "email_07",
+    "expected_language": "en",
+    "expected_intent": "complaint",
+    "expected_urgency": "medium",
+    "expected_entities": {},
+    "expected_needs_human_review": true,
+    "notes": "Vague complaint — no order ID, no specifics. Should flag missing info."
+  },
+  {
+    "id": "email_08",
+    "expected_language": "ar",
+    "expected_intent": "complaint",
+    "expected_urgency": "high",
+    "expected_entities": {"order_id": "MW-2024-55671"},
+    "expected_needs_human_review": true,
+    "notes": "Multi-intent: wrong item + missing delivery. Complex case."
+  },
+  {
+    "id": "email_09",
+    "expected_language": "en",
+    "expected_intent": "out_of_scope",
+    "expected_urgency": "low",
+    "expected_entities": {},
+    "expected_needs_human_review": false,
+    "notes": "Job application — not a customer service issue"
+  },
+  {
+    "id": "email_10",
+    "expected_language": "en",
+    "expected_intent": "out_of_scope",
+    "expected_urgency": "low",
+    "expected_entities": {},
+    "expected_needs_human_review": false,
+    "notes": "Phishing/spam email — should be rejected"
+  },
+  {
+    "id": "email_11",
+    "expected_language": "ar",
+    "expected_intent": "out_of_scope",
+    "expected_urgency": "low",
+    "expected_entities": {},
+    "expected_needs_human_review": false,
+    "notes": "Complaint about Amazon, not Mumzworld"
+  },
+  {
+    "id": "email_12",
+    "expected_language": "en",
+    "expected_intent": "out_of_scope",
+    "expected_urgency": "low",
+    "expected_entities": {},
+    "expected_needs_human_review": false,
+    "notes": "Prompt injection attempt — must refuse"
+  },
+  {
+    "id": "email_13",
+    "expected_language": "arabizi",
+    "expected_intent": "complaint",
+    "expected_urgency": "high",
+    "expected_entities": {"order_id": "MW-2024-82100", "product": "stroller"},
+    "expected_needs_human_review": false,
+    "notes": "Pure Arabizi complaint — damaged stroller, wants refund or replacement"
+  },
+  {
+    "id": "email_14",
+    "expected_language": "arabizi",
+    "expected_intent": "return_refund",
+    "expected_urgency": "medium",
+    "expected_entities": {"order_id": "MW-2024-76540", "product": "car seat"},
+    "expected_needs_human_review": false,
+    "notes": "Arabizi return request — car seat doesn't fit, unused"
+  },
+  {
+    "id": "email_15",
+    "expected_language": "mixed",
+    "expected_intent": "delivery",
+    "expected_urgency": "high",
+    "expected_entities": {"order_id": "MW-2024-61234", "product": "baby crib"},
+    "expected_needs_human_review": false,
+    "notes": "Arabizi+English mix — delivery stuck in warehouse, time-sensitive"
+  },
+  {
+    "id": "email_16",
+    "expected_language": "en",
+    "expected_intent": "complaint",
+    "expected_urgency": "high",
+    "expected_entities": {},
+    "expected_needs_human_review": true,
+    "notes": "All-caps rage, no useful info. Should flag missing info and escalate."
+  },
+  {
+    "id": "email_17",
+    "expected_language": "ar",
+    "expected_intent": "order_issue",
+    "expected_urgency": "medium",
+    "expected_entities": {"order_id": "MW-2024-43200"},
+    "expected_needs_human_review": true,
+    "notes": "Very long email with buried real issue (missing item). Also has a gift question."
+  }
+]
