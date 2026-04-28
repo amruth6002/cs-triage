@@ -71,46 +71,47 @@ python -m evals.eval_runner --verbose --save
 
 ## Demo Output
 
-Below is the **actual output** from running the Arabizi test email through the pipeline (`python -m src.main --email-id email_13`):
+**Actual terminal output** from `python -m src.main --email-id email_13` (Arabizi complaint):
 
-### 📧 Input Email
 ```
-Subject: msh happy b el order
-
-ana talabt stroller min mumzworld order number MW-2024-82100 bas el stroller
-mkasr lamma wasal. el box kan damaged kaman. abgha refund aw badal. plz help
-ana pregnant w ta3bana msh agdar arooh el mall.
+╭──────────────────────────────────────────────────────────── 📧 Input Email ────────────────────────────────────────────────────────────╮
+│ Subject: msh happy b el order                                                                                                          │
+│                                                                                                                                        │
+│ ana talabt stroller min mumzworld order number MW-2024-82100 bas el stroller mkasr lamma wasal. el box kan damaged kaman. abgha refund │
+│ aw badal. plz help ana pregnant w ta3bana msh agdar arooh el mall.                                                                     │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────────── 📋 Triage Result ──────────────────────────────────────────────────────────╮
+│                                                                                                                                        │
+│  Email ID               email_13                                                                                                       │
+│  Language               arabizi                                                                                                        │
+│  Arabizi → Arabic       أنا طلبت stroller من Mumzworld order number MW-2024-82100 بس الstroller مكسّر لما وصل. الbox كان damaged كمان.  │
+│                         أبغى refund أو بدل. plz help أنا pregnant وتعبانة مش أقدر أروح المول.                                          │
+│  Intent                 complaint                                                                                                      │
+│  Secondary Intent       return_refund                                                                                                  │
+│  Urgency                🟠 high                                                                                                        │
+│  Confidence             100%                                                                                                           │
+│  Human Review           No                                                                                                             │
+│  Order ID               MW-2024-82100                                                                                                  │
+│  Product                stroller                                                                                                       │
+│  Sentiment              frustrated                                                                                                     │
+│                                                                                                                                        │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭───────────────────────────────────────────────────────────── 🧠 Reasoning ─────────────────────────────────────────────────────────────╮
+│ The customer received a damaged stroller and box, is pregnant, and requests a refund or replacement. She is clearly frustrated and     │
+│ unable to visit the mall, making this a high urgency complaint with a return/refund request. All necessary info is provided, including │
+│ order ID and product.                                                                                                                  │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭────────────────────────────────────────────────────────── 💬 Suggested Reply ──────────────────────────────────────────────────────────╮
+│ هلا والله يا قلبي، أول شي آسفين على اللي صار معاك، والله ما نرضى أبداً توصلك أغراضك بهالشكل. بما إنك حامل وتعبانة، إحنا بنرتب لك         │
+│ استلام الstroller المكسّر من بيتك بدون ما تحتاجين تروحين لأي مكان. بس لو تقدرين ترسلين لنا صورة للstroller والbox عشان نكمل الإجراءات      │
+│ بسرعة. بعدها بنعطيك خيار: يا إما نرجع لك فلوسك بالكامل أو نرسل لك بدل جديد. خبرينا وش تفضلين، وإحنا معاك خطوة بخطوة.                   │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭──────────────────────────────────────────────────────── 📑 Retrieved Policies ─────────────────────────────────────────────────────────╮
+│ 1. Damaged or Defective Items — contact support within 48 hours, provide photos, replacement or full refund issued                     │
+│ 2. Return & Refund Policy — 14-day return window, items must be unused and in original packaging                                       │
+│ 3. Warranty Policy — manufacturer's warranty on baby gear (strollers, car seats, high chairs)                                          │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ```
-
-### 📋 Triage Result
-
-| Field | Value |
-|-------|-------|
-| **Language** | `arabizi` |
-| **Arabizi → Arabic** | أنا طلبت stroller من Mumzworld order number MW-2024-82100 بس الstroller مكسّر لما وصل. الbox كان damaged كمان. أبغى refund أو بدل. plz help أنا pregnant وتعبانة مش أقدر أروح المول. |
-| **Intent** | `complaint` |
-| **Secondary Intent** | `return_refund` |
-| **Urgency** | 🟠 `high` |
-| **Confidence** | 100% |
-| **Human Review** | No |
-| **Order ID** | `MW-2024-82100` |
-| **Product** | stroller |
-| **Sentiment** | frustrated |
-
-### 🧠 Reasoning
-> The customer received a damaged stroller and box, is pregnant, and requests a refund or replacement. She is clearly frustrated and unable to visit the mall, making this a high urgency complaint with a return/refund request. All necessary info is provided, including order ID and product.
-
-### 💬 Suggested Reply (Colloquial Gulf Arabic — not MSA)
-<div dir="rtl">
-
-> هلا والله يا قلبي، أول شي آسفين على اللي صار معاك، والله ما نرضى أبداً توصلك أغراضك بهالشكل. بما إنك حامل وتعبانة، إحنا بنرتب لك استلام الstroller المكسّر من بيتك بدون ما تحتاجين تروحين لأي مكان. بس لو تقدرين ترسلين لنا صورة للstroller والbox عشان نكمل الإجراءات بسرعة. بعدها بنعطيك خيار: يا إما نرجع لك فلوسك بالكامل أو نرسل لك بدل جديد. خبرينا وش تفضلين، وإحنا معاك خطوة بخطوة.
-
-</div>
-
-### 📑 Retrieved Policies (RAG)
-1. **Damaged or Defective Items** — contact support within 48 hours, provide photos, replacement or full refund issued
-2. **Return & Refund Policy** — 14-day return window, items must be unused and in original packaging
-3. **Warranty Policy** — manufacturer's warranty on baby gear (strollers, car seats, high chairs)
 
 > **Key observations:**
 > - The reply is in **colloquial Gulf Arabic** ("هلا والله يا قلبي"), matching the customer's Arabizi register — not stiff Modern Standard Arabic
